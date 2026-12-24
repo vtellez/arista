@@ -1,12 +1,14 @@
 {
   "name": "arista",
   "version": "1.0.0",
-  "description": "",
+  "description": "Descenso en bici de montaña en primera persona, con Three.js y WebGPU",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "node tools/build.mjs",
     "dev": "node tools/build.mjs --dev",
+    "web": "node tools/build.mjs --web",
+    "publicar": "npm run web && node tools/publicar.mjs",
     "sim": "node tools/sim.mjs",
     "fps": "node tools/fps.mjs",
     "flow": "node tools/flow.mjs"

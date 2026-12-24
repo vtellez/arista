@@ -5,7 +5,7 @@ export class Hud {
 	constructor(store) { this.store = store; const z = () => document.documentElement.style.setProperty('--z', Math.min(1.7, Math.max(1, innerHeight / 940)).toFixed(3)); z(); addEventListener('resize', z); this.c = $('#map'); this.x = this.c.getContext('2d'); const d = Math.min(2, devicePixelRatio || 1); this.d = d; this.c.width = this.c.height = 168 * d; this.last = {}; }
 	set(id, v) { if (this.last[id] !== v) { this.last[id] = v; $(id).textContent = v; } }
 	load(k) { $('#bar i').style.transform = `scaleX(${k})`; }
-	loading(n) { $('#loadt').textContent = n; $('#note').textContent = ''; }
+	loading(n, slow) { $('#loadt').textContent = n; $('#note').textContent = slow ? 'Este navegador no tiene WebGPU: la primera carga tarda más.' : ''; }
 	note(t) { $('#note').textContent = t; }
 	show(s) { document.body.dataset.state = s; if (s !== 'menu') document.body.classList.remove('cfg'); const b = $(s === 'menu' ? '.pista.on button.main' : `#${s} button.main`); document.activeElement?.blur?.(); if (b) setTimeout(() => document.body.dataset.state === s && document.activeElement === document.body && b.focus({ preventScroll: true }), 60); }
 	cfg(on) { document.body.classList.toggle('cfg', on); if (document.body.classList.contains('cfg')) setTimeout(() => $('#musica').focus({ preventScroll: true }), 80); else this.show('menu'); }

@@ -1,12 +1,16 @@
-# Arista
+# Arista by vtellez
 
 Juego de descenso en bici de montaña, en primera persona y para el navegador. Tres pistas, a contrarreloj, con tabla de mejores tiempos. Está hecho con Three.js y WebGPU.
+
+**Jugar: https://vtellez.github.io/arista/**
+
+Hace falta un ordenador con teclado o mando. Donde no hay WebGPU funciona con WebGL 2, aunque la primera carga tarda más. Cada pista descarga entre 45 y 65 MB.
 
 ## Pistas
 
 | Pista | Terreno | Longitud | Desnivel | Tres estrellas |
 |---|---|---|---|---|
-| Nevero | Nieve pisada, roca y hielo, con una garganta y un puente colgante | 2,20 km | 563 m | 01:52 |
+| White Mountain | Nieve pisada, roca y hielo, con una garganta y un puente colgante | 2,20 km | 563 m | 01:52 |
 | Umbría | Bosque con niebla, barro, raíces y pasarelas de madera | 2,35 km | 526 m | 02:00 |
 | Barlovento | Cresta volcánica de tierra roja sobre un mar de nubes | 2,60 km | 568 m | 02:02 |
 
@@ -28,13 +32,15 @@ Cada suelo suena distinto, y cada pista tiene su propio tema de drum & bass.
 
 El volumen de la música, el de la bici y la calidad gráfica se cambian en Ajustes.
 
-## Jugar y compilar
+## Compilar
 
-Hace falta Node y un navegador con WebGPU.
+Hace falta Node.
 
 1. `npm install`
 2. `npm run build` (o `npm run dev`, sin minificar)
 3. Abrir `dist/index.html`. No necesita servidor.
+
+`npm run publicar` prepara la versión para internet en `web/`, con los recursos sin convertir, y la sube a la rama `gh-pages`.
 
 Parámetros de la URL: `?pista=nev|umb|bar`, `?q=baja|alta|ultra` (calidad) y `?auto` (piloto automático, no guarda tiempos).
 
@@ -65,7 +71,7 @@ Cada pista tiene su trazado y relieve en `tools/bake.c` (bloques `nev_`, `umb_` 
 
 Un tema de drum & bass atmosférico por pista, el mismo en el menú y en la bajada:
 
-- Nevero: «The Elemental», de Eschaton (*Evolution EP*, Omni Music), CC0.
+- White Mountain: «The Elemental», de Eschaton (*Evolution EP*, Omni Music), CC0.
 - Umbría: «From the Shadows», de Eschaton y J Digital (*Evolution EP*, Omni Music), CC0.
 - Barlovento: «Aeon Shift», de Vulturius, CC BY 3.0. La licencia exige mantener el crédito de Ajustes.
 
@@ -74,6 +80,10 @@ Los originales están en `raw/musica` (archive.org). `node tools/music.mjs` reco
 ## Manos y mangas
 
 `node tools/hand.mjs` cierra una mano articulada (`raw/mano_right.glb`, WebXR Input Profiles, licencia de software del W3C) sobre el puño y la convierte en guante. `node tools/arm.mjs` simula la tela de la manga sobre el brazo flexionado. Si cambian las medidas del brazo, hay que cambiarlas también en `src/arms.js`.
+
+## Portada
+
+La portada baja sola la última pista elegida, con planos de cámara definidos por pista en `src/portada.js`. El ciclista y la mitad trasera de la bici (`src/rider.js`) solo se dibujan ahí. `node tools/rider.mjs` modela el cuerpo y `node tools/planos.mjs` captura los planos.
 
 ## Créditos y licencias de los recursos
 

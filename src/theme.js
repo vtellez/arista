@@ -1,10 +1,10 @@
 // Las tres pistas: textos, tiempos, luz, aire, suelos y recursos de cada una.
 const ROCKS = ['mountainside', 'rock_face_01', 'rock_face_02', 'namaqualand_cliff_02', 'namaqualand_boulder_02', 'namaqualand_boulder_04', 'dead_tree_trunk'], glb = (l) => l.flatMap((n) => [n + '_0.glb', n + '_1.glb']), tex = (l) => l.flatMap((n) => [n + '_c.jpg', n + '_n.jpg']);
 const base = (id) => ['near_a.png', 'near_b.png', 'near_h.bin', 'far_a.png', 'far_b.png', 'far_h.bin', 'track.json', 'sky.jpg', 'env.bin', 'sky.json'].map((n) => id + '_' + n);
-export const COMMON = ['hand.bin', 'guante_c.jpg', 'guante_n.jpg', 'manga.bin', 'manga_c.jpg'];
+export const COMMON = ['hand.bin', 'guante_c.jpg', 'guante_n.jpg', 'manga.bin', 'manga_c.jpg', 'ciclista.bin'];
 export const THEMES = {
 	nev: {
-		id: 'nev', n: 'Nevero', d: 'Nieve pisada, roca y hielo. Una arista al vacío, una garganta cerrada y un puente colgante.', stars: [112, 126, 150],
+		id: 'nev', n: 'White Mountain', d: 'Nieve pisada, roca y hielo. Una arista al vacío, una garganta cerrada y un puente colgante.', stars: [112, 126, 150],
 		base: 'nieve', off: 'polvo', surf: [[395, 472, 'tierra'], [575, 662, 'roca'], [850, 897, 'roca'], [938, 986, 'roca'], [1062, 1136, 'hielo'], [1190, 1264, 'hielo'], [1343, 1374, 'roca'], [1428, 1452, 'roca'], [1500, 1592, 'tierra'], [1698, 1748, 'roca'], [1896, 1962, 'tierra']],
 		zones: [[150, 'Bosque'], [522, 'La arista'], [822, 'Escalones'], [1005, 'La garganta'], [1368, 'El puente'], [1484, 'Herraduras'], [1800, 'A fondo']], gates: [520, 1000, 1480],
 		snow: true, bank: 1, exp: 1, sat: 1, sun: [[1, .945, .87], 4.1], env: 1.35, grime: [.85, .9, .95], grimeK: 0, hit: [.90, .94, 1], fade: [.93, .955, .985],
