@@ -23,8 +23,8 @@ Cada suelo suena distinto, y cada pista tiene su propio tema de drum & bass.
 | Frenar | ↓ | Gatillo izquierdo |
 | Acoplarse para correr más | Mayús | B o RB |
 | Saltar (mantener y soltar) | Espacio | A |
-| Repetir la bajada | R | |
-| Pausa | Esc | |
+| Repetir la bajada | R | Y |
+| Pausa | Esc | Start |
 | Silenciar todo | M | |
 | Pantalla completa | F | |
 
