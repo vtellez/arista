@@ -1,0 +1,3 @@
+const s=require('sharp'),fs=require('fs');const o='/private/tmp/claude-501/s/038655679822/scratchpad/';
+(async()=>{for(const [n,w,h] of [['near',1024,2560],['far',1024,1024]]){const a=fs.readFileSync(`raw/bake_out/${n}_a.rgb`),b=fs.readFileSync(`raw/bake_out/${n}_b.rgb`);const c=Buffer.alloc(w*h*3);for(let i=0;i<w*h;i++){const nx=a[i*3]/127.5-1,nz=a[i*3+1]/127.5-1,ny=Math.sqrt(Math.max(0,1-nx*nx-nz*nz));const l=Math.max(0,nx*.5+ny*.53+nz*.685)*b[i*3]/255;const s=a[i*3+2]/255;const ao=b[i*3+1]/255;for(let k=0;k<3;k++)c[i*3+k]=Math.min(255,(s*[235,240,250][k]+(1-s)*[95,88,82][k])*(l*[1,.95,.85][k]+ao*[.25,.33,.45][k]));}
+await s(c,{raw:{width:w,height:h,channels:3}}).resize(n=='near'?700:1000).jpeg().toFile(o+n+'.jpg');}})()

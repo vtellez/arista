@@ -2,8 +2,6 @@
 
 Juego de descenso en bici de montaña, en primera persona y para el navegador. Tres pistas, a contrarreloj, con tabla de mejores tiempos. Está hecho con Three.js y WebGPU.
 
-> Por ahora este repositorio solo contiene este documento. El código aún no está publicado.
-
 ## Pistas
 
 | Pista | Terreno | Longitud | Desnivel | Tres estrellas |
@@ -48,7 +46,7 @@ Los tiempos, el nombre y los ajustes se guardan en el navegador (`localStorage`,
 - `npm run fps`: fluidez.
 - `npm run flow`: recorrido completo de la interfaz con teclado y ratón.
 
-`T=umb npm run sim` elige la pista de la prueba (`nev`, `umb` o `bar`). Vale también para `fps`, `tools/shot.mjs` y `tools/sound.mjs`.
+`T=umb npm run sim` elige la pista de la prueba (`nev`, `umb` o `bar`). Vale también para `fps`, `tools/shot.mjs` y `tools/sound.mjs`. Las capturas se guardan en `/tmp`, o en la carpeta que diga `OUT` (con la barra final).
 
 ## Cómo están hechas las pistas
 
