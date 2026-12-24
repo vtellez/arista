@@ -1,7 +1,7 @@
 // Las tres pistas: textos, tiempos, luz, aire, suelos y recursos de cada una.
 const ROCKS = ['mountainside', 'rock_face_01', 'rock_face_02', 'namaqualand_cliff_02', 'namaqualand_boulder_02', 'namaqualand_boulder_04', 'dead_tree_trunk'], glb = (l) => l.flatMap((n) => [n + '_0.glb', n + '_1.glb']), tex = (l) => l.flatMap((n) => [n + '_c.jpg', n + '_n.jpg']);
 const base = (id) => ['near_a.png', 'near_b.png', 'near_h.bin', 'far_a.png', 'far_b.png', 'far_h.bin', 'track.json', 'sky.jpg', 'env.bin', 'sky.json'].map((n) => id + '_' + n);
-export const COMMON = ['hand.bin', 'guante_c.jpg', 'guante_n.jpg', 'manga.bin', 'manga_c.jpg', 'ciclista.bin'];
+export const COMMON = ['hand.bin', 'guante_c.jpg', 'guante_n.jpg', 'manga.bin', 'manga_c.jpg'];
 export const THEMES = {
 	nev: {
 		id: 'nev', n: 'White Mountain', d: 'Nieve pisada, roca y hielo. Una arista al vacío, una garganta cerrada y un puente colgante.', stars: [112, 126, 150],

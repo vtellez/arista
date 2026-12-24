@@ -83,7 +83,7 @@ Los originales están en `raw/musica` (archive.org). `node tools/music.mjs` reco
 
 ## Portada
 
-La portada baja sola la última pista elegida, con planos de cámara definidos por pista en `src/portada.js`. El ciclista y la mitad trasera de la bici (`src/rider.js`) solo se dibujan ahí. `node tools/rider.mjs` modela el cuerpo y `node tools/planos.mjs` captura los planos.
+La portada baja sola White Mountain en primera persona, por los tramos de `src/portada.js`. `node tools/planos.mjs` captura cada tramo.
 
 ## Créditos y licencias de los recursos
 

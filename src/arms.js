@@ -10,7 +10,7 @@ const W0 = V(.328, 1.146, -.302), SH0 = V(.20, 1.275, .27), L1 = .285, L2 = .345
 // relieve procedural: inclina la normal según una altura en metros
 export const relief = Fn(([h]) => { const p = positionView, sx = p.dFdx(), sy = p.dFdy(), n = normalView; const r1 = cross(sy, n), r2 = cross(n, sx), det = dot(sx, r1); const g = sign(det).mul(float(h).dFdx().mul(r1).add(float(h).dFdy().mul(r2))); return normalize(abs(det).mul(n).sub(g)); });
 
-export const mesh = (buf, k) => { // posición int16, oclusión, normal int8 y un octeto extra, uv
+const mesh = (buf, k) => { // posición int16, oclusión, normal int8 y un octeto extra, uv
 	const d = new DataView(buf), nv = d.getUint32(0, true), ni = d.getUint32(4, true), P = new Float32Array(nv * 3), N = new Float32Array(nv * 3), T = new Float32Array(nv * 2), E = new Float32Array(nv * 2); for (let i = 0; i < nv; i++) { const o = 8 + i * 20; for (let c = 0; c < 3; c++) { P[i * 3 + c] = d.getInt16(o + c * 2, true) * k; N[i * 3 + c] = d.getInt8(o + 8 + c) / 127; } E[i * 2] = d.getInt16(o + 6, true) / 32767; E[i * 2 + 1] = d.getInt8(o + 11); T[i * 2] = d.getFloat32(o + 12, true); T[i * 2 + 1] = d.getFloat32(o + 16, true); }
 	const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.BufferAttribute(T, 2)); g.setAttribute('ex', new THREE.BufferAttribute(E, 2)); g.setIndex(new THREE.BufferAttribute(new Uint32Array(buf.slice(8 + nv * 20, 8 + nv * 20 + ni * 4)), 1)); return g; };
 
