@@ -85,6 +85,8 @@ Los originales están en `raw/musica` (archive.org). `node tools/music.mjs` reco
 
 La portada baja sola White Mountain en primera persona, por los tramos de `src/portada.js`. `node tools/planos.mjs` captura cada tramo.
 
+Las curvas de nivel son las del terreno real de la pista: `node tools/curvas.mjs` las calcula y escribe `src/curvas.js`. Los navegadores no dejan sonar nada hasta la primera pulsación, así que hasta entonces se ve el mapa; con ella arrancan a la vez la canción y la bajada, y la siguiente lleva a la elección de pista.
+
 ## Créditos y licencias de los recursos
 
 - Música: Eschaton y J Digital (CC0) y Vulturius (CC BY 3.0), detallada arriba.
