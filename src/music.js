@@ -15,7 +15,7 @@ export class Music {
 	stop(d = .1) { if (!this.src) return; const t = this.c.currentTime; this.sg.gain.cancelScheduledValues(t); this.sg.gain.setTargetAtTime(0, t, d / 3); this.src.stop(t + d + .1); this.src = null; }
 	level(v) { this.vol = v; this.store.set('volMusica', v); if (this.c) this.vg.gain.setTargetAtTime(curve(v, MAX), this.c.currentTime, .04); }
 	set(mode) { // carácter del sonido según el momento
-		if (!this.c || mode === this.mode) return; const was = this.mode; this.mode = mode; const t = this.c.currentTime; const [f, g, r, k] = { menu: [Math.min(20000, this.c.sampleRate * .45), .85, 1, .12], load: [900, .6, 1, .2], count: [380, .45, 1, .08], ride: [Math.min(20000, this.c.sampleRate * .45), 1, 1, was === 'air' ? .012 : .05], air: [420, .36, 1, .05], crash: [260, .8, .45, .12], pause: [320, .35, 1, .06], end: [7000, .8, 1, .5] }[mode];
+		if (!this.c || mode === this.mode) return; const was = this.mode; this.mode = mode; const t = this.c.currentTime; const [f, g, r, k] = { menu: [Math.min(20000, this.c.sampleRate * .45), .85, 1, .12], load: [900, .6, 1, .2], count: [380, .45, 1, .08], ride: [Math.min(20000, this.c.sampleRate * .45), 1, 1, was === 'air' ? .012 : .05], air: [650, .55, 1, .05], crash: [260, .8, .45, .12], pause: [320, .35, 1, .06], end: [7000, .8, 1, .5] }[mode];
 		this.lp.frequency.cancelScheduledValues(t); this.lp.frequency.setTargetAtTime(f, t, k); this.lp.Q.setTargetAtTime(mode === 'air' ? 3.5 : .8, t, .05); this.g.gain.setTargetAtTime(g, t, .05); if (this.src) this.src.playbackRate.setTargetAtTime(r, t, mode === 'crash' ? .22 : .06);
 	}
 }

@@ -2,13 +2,13 @@
 import { KIND } from './surf.js'; import { TH } from './theme.js'; import { curve } from './music.js';
 const MAX = 1.4;
 // ruido granular en bucle: golpes al azar (o periódicos) que excitan resonancias
-function grains(c, dur, parts) {
+function grains(c, dur, parts, mono) {
 	const n = Math.floor(c.sampleRate * dur), b = c.createBuffer(2, n, c.sampleRate);
 	for (let k = 0; k < 2; k++) {
-		const out = b.getChannelData(k);
+		const out = b.getChannelData(k); if (k && mono) { out.set(b.getChannelData(0)); continue; } // un solo objeto que suena: igual en los dos oídos
 		for (const p of parts) {
 			const e = new Float32Array(n); if (p.bed) { let l = 0; for (let i = 0; i < n; i++) { l = p.pink ? l * .96 + (Math.random() * 2 - 1) * .2 : Math.random() * 2 - 1; e[i] = l * p.bed; } }
-			if (p.rate) { const m = Math.round(p.rate * dur); for (let q = 0; q < m; q++) { const at = p.even ? (q + (p.jit || 0) * (Math.random() - .5)) / m * n : Math.random() * n, a = (p.even ? .65 + .35 * Math.random() + (q % 3 ? 0 : .3) : Math.random() ** (p.pow || 2.2) * 1.8), L = Math.max(1, Math.round((p.len || .0008) * c.sampleRate)); for (let i = 0; i < L; i++) e[(Math.floor(at) + i + n) % n] += a * (Math.random() * 2 - 1) * (1 - i / L); } }
+			if (p.rate) { const m = Math.round(p.rate * dur); for (let q = 0; q < m; q++) { const at = p.even ? (q + (p.jit || 0) * (Math.random() - .5)) / m * n : Math.random() * n, a = (p.even ? p.flat ? .92 + .08 * Math.random() : .65 + .35 * Math.random() + (q % 3 ? 0 : .3) : Math.random() ** (p.pow || 2.2) * 1.8), L = Math.max(1, Math.round((p.len || .0008) * c.sampleRate)); for (let i = 0; i < L; i++) e[(Math.floor(at) + i + n) % n] += a * (Math.random() * 2 - 1) * (1 - i / L); } }
 			if (p.am) { const ph = Math.random() * 6; for (let i = 0; i < n; i++) { const t = i / n * 6.2832; e[i] *= .5 + .5 * Math.sin(t * Math.round(p.am * dur) + 1.6 * Math.sin(t * 5 + ph)) ** 3; } }
 			for (const [f, q, g] of p.res) { // paso banda, dos vueltas para que el bucle no tenga costura
 				const w = 6.2832 * f / c.sampleRate, al = Math.sin(w) / (2 * q), a0 = 1 + al, b0 = al / a0, a1 = -2 * Math.cos(w) / a0, a2 = (1 - al) / a0; let x1 = 0, x2 = 0, y1 = 0, y2 = 0; const G = g * Math.sqrt(q) * (p.g || 1); for (let v = 0; v < 2; v++) for (let i = 0; i < n; i++) { const x = e[i], y = b0 * (x - x2) - a1 * y1 - a2 * y2; x2 = x1; x1 = x; y2 = y1; y1 = y; if (v) out[i] += y * G; } }
@@ -34,7 +34,7 @@ export class Sound {
 			hierba: () => grains(c, 3, [{ bed: .55, am: 9, res: [[2400, .8, .8], [4300, 1.1, .5]] }, { bed: .35, pink: true, res: [[170, 1, 1]] }, { rate: 45, len: .003, res: [[900, 2, .6]] }]),
 			grava: () => grains(c, 3, [{ rate: 520, len: .0009, res: [[2100, 3, .8], [3500, 4, .7], [5200, 4, .4]] }, { rate: 60, len: .0025, res: [[620, 4, 1.2], [1150, 5, .8]] }]),
 			ceniza: () => grains(c, 3, [{ rate: 1700, len: .0006, res: [[2900, .8, .9], [5600, 1, .7]] }, { bed: .5, pink: true, res: [[420, .7, 1]] }]),
-			buje: () => grains(c, 2, [{ rate: 376, even: true, jit: .06, len: .0003, res: [[1750, 2, .6], [3100, 3, 1], [5300, 4, .8]] }]),
+			buje: () => grains(c, 2, [{ rate: 170, even: true, flat: true, jit: .02, len: .0003, res: [[1750, 2, .6], [3100, 3, 1], [5300, 4, .6]] }], true),
 			cadena: () => grains(c, 3, [{ rate: 30, pow: 1.4, len: .0006, res: [[2300, 14, 1], [3900, 18, .9], [5600, 16, .7]] }]),
 			ropa: () => grains(c, 2, [{ bed: 1, am: 19, res: [[480, .8, 1], [1300, 1, .5]] }]),
 			viento: () => grains(c, 4, [{ bed: 1, pink: true, res: [[240, .5, 1], [620, .6, .8]] }]) };
@@ -62,9 +62,9 @@ export class Sound {
 		const roll = Math.min(1, r.speed / 3) * (.28 + .72 * Math.min(1, v)); 
 		for (const k in this.L) if (KIND[k]) { set(this.L[k], gnd * (r.surf === k ? 1 : 0) * roll * KIND[k].lv, .03); this.L[k].s.playbackRate.setTargetAtTime(k === 'madera' ? Math.max(.25, Math.min(2.2, r.speed / 16)) : .72 + .5 * v, t, .05); }
 		// en el aire: rueda libre, ropa y viento que crece
-		const up = fly ? Math.min(1, (r.airT - .10) / .22) : 0; this.L.buje.s.playbackRate.setTargetAtTime(Math.max(.2, Math.min(2.1, r.speed / 16)), t, .06); set(this.L.buje, down * Math.min(1, r.speed / 4) * (fly ? 1.15 : r.pedal ? .03 : .20), fly ? .02 : .06);
-		set(this.air, up * (.55 + .75 * v), .05); this.air.f.frequency.setTargetAtTime(420 + 1500 * Math.min(1, r.airT / 1.4) + 500 * v, t, .06); set(this.L.ropa, down * (up * 1.1 + .16 * v * v), .06);
-		this.wind.f.frequency.setTargetAtTime(260 + 1700 * v * v, t, .08); this.wind.g.gain.setTargetAtTime(quiet ? this.mode === 'menu' ? 0 : .12 : (.10 + .75 * v * v) * gust * (fly ? 1.3 : 1), t, .08);
+		const up = fly ? Math.min(1, (r.airT - .10) / .22) : 0; this.L.buje.s.playbackRate.setTargetAtTime(Math.max(.3, Math.min(1.5, .25 + r.speed / 22)), t, .06); set(this.L.buje, down * Math.min(1, r.speed / 4) * (fly ? .62 : r.pedal ? .03 : .16), fly ? .02 : .06);
+		set(this.air, up * (.32 + .42 * v), .05); this.air.f.frequency.setTargetAtTime(420 + 1500 * Math.min(1, r.airT / 1.4) + 500 * v, t, .06); set(this.L.ropa, down * (up * .42 + .16 * v * v), .06);
+		this.wind.f.frequency.setTargetAtTime(260 + 1700 * v * v, t, .08); this.wind.g.gain.setTargetAtTime(quiet ? this.mode === 'menu' ? 0 : .12 : (.10 + .75 * v * v) * gust * (fly ? 1.1 : 1), t, .08);
 		set(this.L.cadena, gnd * v * Math.min(1, (K.rough - .3) * .32), .04); set(this.hiss, gnd * Math.min(.55, Math.abs(r.slip) * .08 + r.brake * .22 * Math.min(1, r.speed / 6)) * (r.surf === 'madera' ? .4 : 1), .04); if (this.hs !== r.surf) { this.hs = r.surf; this.hiss.f.frequency.setTargetAtTime({ hielo: 5600, roca: 1500, tierra: 1200, madera: 900, barro: 700, raices: 1000, hojas: 2200, hierba: 2000, grava: 2400, ceniza: 3000 }[r.surf] || 2600, t, .03); }
 	}
 	event(e, surf = TH.base) {
